@@ -13,7 +13,6 @@ library(tikzDevice)
 set.seed(42)
 
 # load functions
-source(file.path(fun_dir, "1_dgp.R"))
 source(file.path(fun_dir, "2_nuisance_learners.R"))
 source(file.path(fun_dir, "3_net_effect_learners.R"))
 source(file.path(fun_dir, "4_select_winner.R"))
