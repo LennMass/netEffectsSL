@@ -20,18 +20,18 @@
 #'       errors: independent, N(0, 0.5)
 #' @param n Sample size (default 500 for all scenarios).
 #' @param p_tau Integer 1 or 2. Number of covariates entering tau_Y, tau_C.
-#'   Default: 1 for scenarios 1, 3, 4, 5, 6; forced to 2 for scenario 2.
+#'   Default: 1 for scenarios 1, 3, 5; forced to 2 for scenario 2.
 #' @param p_nuisance Integer 1 to 4. Number of covariates entering mu_Y, mu_C.
-#'   Default: 1. Must be >= 2 for scenario 4,7 (orthogonal nuisance).
+#'   Default: 1.
 #' @param p_irr Number of irrelevant noise covariates to append (default 0).
 #' @param confounding Numeric in [0, 1]. 0 (default) = RCT; 1 = full
 #'   observational confounding; values in between interpolate.
-#' @param rho Numeric in [0, 1) (scenarios 3 and 6 only). Correlation between
-#'   eps_Y and eps_C. Default: 0.8 for scenario 3, 0.7 for scenario 6.
+#' @param rho Numeric in [0, 1) (scenario 3 only). Correlation between
+#'   eps_Y and eps_C. Default: 0.8.
 #' @param sd_Y Numeric > 0. Noise standard deviation for Y.
-#'   Default: 0.5 for scenarios 1 to 5; 0.25 for scenario 6.
+#'   Default: 0.5.
 #' @param sd_C Numeric > 0. Noise standard deviation for C.
-#'   Default: 0.5 for scenarios 1 to 5; 1.0 for scenario 6.
+#'   Default: 0.5.
 #' @param seed Optional RNG seed.
 #' @return A list with:
 #'   \item{data}{data.frame: covariate columns, W, Y, C}
