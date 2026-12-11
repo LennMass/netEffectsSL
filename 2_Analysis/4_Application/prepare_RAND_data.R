@@ -47,6 +47,7 @@ fig_dir  <- file.path(here::here("3_Figures/5_RAND"))
 tab_dir <- file.path(here::here("4_Tables/5_RAND"))
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(tab_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
 SEED      <- 1L
 # ---------------------------------------------------------------------
 set.seed(SEED)
@@ -237,7 +238,7 @@ cat(sprintf("\nsaved rand_cnate.rds / .csv  (n=%d, %d covariate cols, omega_ref=
 # =====================================================================
 
 # ---------------------------------------------------------------------------- #
-# Descriptive tables for the appendix ??? RAND
+# Descriptive tables for the appendix: RAND
 # Raw units from dat: Y = exit health index (pts), C = medical spend ($1991).
 # Describes the analysis sample (exit-health, post-attrition).
 # ---------------------------------------------------------------------------- #
