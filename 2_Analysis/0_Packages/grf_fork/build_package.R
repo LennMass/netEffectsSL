@@ -1,3 +1,6 @@
+# Developer script from grf, not needed to reproduce the paper.
+# Needs devtools, testthat and roxygen2, and analysis_dir from 0_config.R.
+
 # Builds and tests the GRF package.
 #
 # To build the package for development:
