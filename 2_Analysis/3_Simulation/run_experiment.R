@@ -29,21 +29,12 @@ set.seed(12345)
 # Set simulation parameters
 # ---------------------------------------------------------------------------- #
 
-# sample size
-n <- c(500, 2000) # 500, 2000, 4000
-n_test <- 1000 
-# number of cv folds
-k <- 5 
-# replications
-R <- 100
+source(file.path(scripts_dir, "settings.R"))
+n          <- n_vals
+p_nuisance <- p_nuisance_vals
+p_irr      <- p_irr_vals
 
-# number of features
-p_tau <- 2 # 1 and 2
-p_nuisance <- c(2, 4) # 2 and 4
-p_irr <- c(5, 20) # 5, 10, 20
-
-# scenarios 
-scenarios <- c(1, 2, 3, 4, 5, 6, 7)
+dir.create(file.path(data_mgmt_dir, "1_Simulation"), recursive = TRUE, showWarnings = FALSE)
 
 
 for (s in scenarios) {
@@ -419,3 +410,6 @@ for (s in scenarios) {
 	} # end of nn loop
 	
 } # end of s loop
+
+writeLines(capture.output(sessionInfo()),
+           file.path(data_mgmt_dir, "1_Simulation", "sessionInfo_run_experiment.txt"))
