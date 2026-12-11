@@ -19,13 +19,7 @@ library(tibble)
 source(file.path(fun_dir, "5_sims_evaluation_functions.R"))
 
 # --- Settings ----------------------------------------------------------------
-n_vals        <- c(500, 2000)
-n_test        <- 1000
-R             <- 100
-p_tau         <- 2
-p_nuisance_vals <- c(2, 4)
-p_irr_vals      <- c(5, 20)
-scenarios     <- c(1, 2, 3, 5)
+source(file.path(scripts_dir, "settings.R"))
 
 result_dir <- file.path(data_mgmt_dir, "1_Simulation")
 plot_dir   <- file.path(fig_dir,       "1_Simulation")
