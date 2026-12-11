@@ -19,18 +19,15 @@ set.seed(123)
 
 # Packages
 library(sl3)
-
 library(grf)
 library(ggplot2)
 library(dplyr)
-library(causalCalibration)
-library(grf)
-library(ggplot2)
-library(grf)
 library(patchwork)
-library(dplyr)
-library(causalCalibration)
+library(tidyverse)
 
-
+# The joint learner needs the grf fork (nate_forest), not the CRAN version
+if (!exists("nate_forest", envir = asNamespace("grf"))) {
+  stop("The grf fork is not installed (nate_forest() missing). See README.")
+}
 
 
