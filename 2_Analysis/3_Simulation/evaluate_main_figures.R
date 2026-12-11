@@ -34,13 +34,9 @@ source(file.path(fun_dir, "5_sims_evaluation_functions.R"))  # method_order, lab
 stopifnot("winner" %in% names(label_map))
 
 # --- Settings ----------------------------------------------------------------
-n_vals     <- c(500, 2000)
-n_test     <- 1000
-R          <- 100
-p_tau      <- 2
-p_nuisance <- 2      # baseline design
-p_irr      <- 5      # baseline design
-scenarios  <- c(1, 2, 3, 5)
+source(file.path(scripts_dir, "settings.R"))
+p_nuisance <- p_nuisance_main
+p_irr      <- p_irr_main
 
 # Acceptable set for the selection figure: candidates whose mean test MSE is
 # within TAU of the per-scenario oracle. The oracle inequality bounds regret,
@@ -342,12 +338,16 @@ regret_tex <- regret_tab %>%
     `Spread closed (\\%)`     = sprintf("%.0f", gap_closed)
   )
 
-cat(knitr::kable(
+regret_latex <- knitr::kable(
   regret_tex, format = "latex", booktabs = TRUE, escape = FALSE,
   align = c("l", "r", "r", "r", "r"),
   caption = paste0("Regret of the discrete super learner across scenarios and ",
                    "sample sizes, ", R, " replications.")
-))
+)
+sim_tab_dir <- file.path(tables_dir, "1_Simulation")
+dir.create(sim_tab_dir, recursive = TRUE, showWarnings = FALSE)
+cat(regret_latex)
+writeLines(regret_latex, file.path(sim_tab_dir, "regret.tex"))
 
 # ============================================================================ #
 # Table (appendix): worst-case (minimax) regret
@@ -387,11 +387,13 @@ minimax_tex <- minimax_tab %>%
     `$n = 2{,}000$`= sprintf("%.3f", n2000)
   )
 
-cat(knitr::kable(
+minimax_latex <- knitr::kable(
   minimax_tex, format = "latex", booktabs = TRUE, escape = FALSE,
   align = c("l", "r", "r"),
   caption = "Worst-case regret across scenarios for each fixed strategy and the discrete super learner."
-))
+)
+cat(minimax_latex)
+writeLines(minimax_latex, file.path(sim_tab_dir, "minimax_regret.tex"))
 
 # ============================================================================ #
 # Figure 2 (file: fig3_rmse_levels*): RMSE levels, candidates vs. SL
