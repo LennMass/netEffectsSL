@@ -2,15 +2,14 @@
 # 7. RAND HIE  net health-vs-cost effect (CNATE).  NULL-CONTROL application.
 #    Mirrors the pledge evaluation; Y is priced into dollars via omega so the
 #    framework's net  Y - C  is a net monetary benefit ($1991/yr).
-#    Run prepare_rand_cnate.R first (writes rand_cnate.rds into app_dir).
+#    Run prepare_RAND_data.R first (writes rand_cnate.rds into app_dir).
 # ============================================================================ #
 rm(list = objects()); gc()
 source(here::here("0_config.R"))
 suppressPackageStartupMessages({
   library(ggplot2); library(dplyr); library(tidyr)
-  library(grf); library(GGally); library(sl3); library(latex2exp)
+  library(grf); library(GGally); library(sl3); library(latex2exp); library(xtable)
 })
-source(file.path(fun_dir, "1_dgp.R"))
 source(file.path(fun_dir, "2_nuisance_learners.R"))
 source(file.path(fun_dir, "3_net_effect_learners.R"))
 source(file.path(fun_dir, "4_select_winner.R"))
@@ -29,7 +28,7 @@ OMEGA         <- 500      # HEADLINE price ($/GHI pt = $50k/QALY). Sensitivity =
 WINSOR_C      <- 0.99     # cost-tail cap (headline). 0.90 is a robustness row, not headline.
 CLUSTER_FOLDS <- TRUE     # whole families to one fold (cluster-robust cross-fitting)
 ATTRITION_WT  <- FALSE    # IPW-for-attrition in the evaluation forests (robustness)
-OMEGA_GRID    <- seq(0, 1500, by = 25)   # $0???$150k/QALY: the defensible price range
+OMEGA_GRID    <- seq(0, 1500, by = 25)   # $0 to $150k/QALY: the defensible price range
 k             <- 5
 SEED          <- 12345
 # ---------------------------------------------------------------------------- #
@@ -58,7 +57,7 @@ make_prediction_histogram <- function(dat, col = "winner_hat") {
 
 ## 0. load prepared cross-section --------------------------------------------
 rds_path <- file.path(app_dir, "rand_cnate.rds")
-if (!file.exists(rds_path)) stop("run prepare_rand_cnate.R first: ", rds_path)
+if (!file.exists(rds_path)) stop("run prepare_RAND_data.R first: ", rds_path)
 prep    <- readRDS(rds_path)
 dat_raw <- prep$dat
 Xmat    <- prep$X
@@ -258,3 +257,6 @@ cat(sprintf("policy 'rule vs treat-all': %.1f  (95%% CI %.1f, %.1f)\n",
             policy_summary$estimate[3], policy_summary$lower[3], policy_summary$upper[3]))
 cat(sprintf("figures -> %s   tables -> %s\n", fig_dir, tab_dir))
 
+
+
+writeLines(capture.output(sessionInfo()), file.path(tab_dir, "sessionInfo_evaluate_RAND.txt"))
