@@ -12,13 +12,9 @@ library(ggplot2); library(dplyr); library(tidyr); library(purrr)
 library(latex2exp)
 
 # --- Settings ----------------------------------------------------------------
-n_vals     <- c(500, 2000)
-n_test     <- 1000
-R          <- 100
-p_tau      <- 2
-p_nuisance <- 2      # baseline design (previewed file was 4; set to match yours)
-p_irr      <- 5      #                                        (previewed 20)
-scenarios  <- c(1, 2, 3, 5)
+source(file.path(scripts_dir, "settings.R"))
+p_nuisance <- p_nuisance_main
+p_irr      <- p_irr_main
 
 result_dir <- file.path(data_mgmt_dir, "1_Simulation")
 plot_dir   <- file.path(fig_dir, "1_Simulation", "appendix")
